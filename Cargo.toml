@@ -16,7 +16,7 @@ ratatui = "0.30"
 crossterm = "0.29"
 
 # GCP Authentication
-gcp_auth = "0.12"
+gcp_auth = "0.13"
 
 # HTTP client (using rustls to avoid OpenSSL cross-compilation issues)
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider", "http2", "gzip", "charset"] }
@@ -32,7 +32,6 @@ futures = "0.3.34"
 # Serialization
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-serde_yaml_ng = "0.10"
 
 # CLI argument parsing
 clap = { version = "4.6.7", features = ["derive"] }
@@ -46,7 +45,8 @@ tracing-appender = "0.2"
 anyhow = "1.0.104"
 dirs = "6.0"
 uuid = { version = "1.28", features = ["v4"] }
-jiff = "0.2"
+jiff = "1"
+serde-saphyr = { version = "2", default-features = false, features = ["deserialize"] }
 
 [profile.release]
 lto = "thin"
@@ -85,4 +85,4 @@ proptest = "1.11"
 tokio-test = "0.4"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-serde_yaml_ng = "0.10"
+serde-saphyr = { version = "2", default-features = false, features = ["deserialize"] }

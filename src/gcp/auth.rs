@@ -79,9 +79,7 @@ impl GcpCredentials {
         let token_str = token.as_str().to_string();
 
         let expires_at = {
-            // Compare Unix timestamps so we don't need a direct chrono dependency
-            // (gcp_auth still exposes a chrono DateTime here).
-            let expiry_secs = token.expires_at().timestamp();
+            let expiry_secs = token.expires_at().as_second();
             let now_secs = jiff::Timestamp::now().as_second();
             let remaining = u64::try_from(expiry_secs - now_secs)
                 .ok()
