@@ -9,6 +9,7 @@ use wiremock::{Mock, MockServer, ResponseTemplate};
 
 /// Build a reqwest client with the ring crypto provider installed
 /// (reqwest is built without a default provider)
+#[allow(deprecated)] // ring provider: see install_crypto_provider in src/gcp/http.rs
 fn client() -> reqwest::Client {
     let _ = rustls::crypto::ring::default_provider().install_default();
     reqwest::Client::new()
