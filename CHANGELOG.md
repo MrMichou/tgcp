@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-06
+
+### Security
+- rustls 0.23.48, rustls-webpki 0.103.17, webpki-root-certs 1.0.12 (RUSTSEC-2026-0346/0347/0348/0349/0382/0383)
+- url 2.5.9 (RUSTSEC-2026-0592); tokio 1.54.1 and rustix 1.1.6 (unsound advisories); pin-project-lite 0.2.19 (yanked)
+- Removed unmaintained `chrono` (RUSTSEC-2026-0543) and `unsafe-libyaml` (RUSTSEC-2024-0449) from the dependency tree
+
+### Changed
+- gcp_auth 0.13; `chrono` replaced by `jiff`; `serde_yaml_ng` replaced by `serde-saphyr` (pure Rust) for theme files
+
+### Fixed
+- Smoke tests locate the binary via `CARGO_BIN_EXE_tgcp` (broke with the new Cargo build-dir layout)
+
 ## [0.5.1] - 2026-10-10
 
 ### Fixed
