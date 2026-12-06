@@ -724,10 +724,10 @@ async fn invoke_monitoring(method: &str, client: &GcpClient, params: &Value) -> 
             }
 
             // Build time range (last 5 minutes)
-            let now = chrono::Utc::now();
-            let start = now - chrono::Duration::minutes(5);
-            let end_time = now.format("%Y-%m-%dT%H:%M:%SZ").to_string();
-            let start_time = start.format("%Y-%m-%dT%H:%M:%SZ").to_string();
+            let now = jiff::Timestamp::now();
+            let start = now - jiff::SignedDuration::from_mins(5);
+            let end_time = now.strftime("%Y-%m-%dT%H:%M:%SZ").to_string();
+            let start_time = start.strftime("%Y-%m-%dT%H:%M:%SZ").to_string();
 
             // Build instance filter for multiple instances
             // Security: Only allow alphanumeric, hyphens, and underscores in instance IDs

@@ -38,7 +38,7 @@
 - **TUI Framework**: ratatui 0.30 + crossterm 0.29
 - **Async Runtime**: tokio (multi-thread runtime, macros, time, sync)
 - **HTTP Client**: reqwest 0.13 with rustls + ring provider (avoids OpenSSL and aws-lc-rs cross-compilation issues)
-- **GCP Auth**: gcp_auth 0.12
+- **GCP Auth**: gcp_auth 0.13
 - **Serialization**: serde + serde_json
 - **CLI**: clap 4.6 with derive feature
 - **Logging**: tracing + tracing-subscriber + tracing-appender

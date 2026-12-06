@@ -79,10 +79,12 @@ impl GcpCredentials {
         let token_str = token.as_str().to_string();
 
         let expires_at = {
-            let token_expiry = token.expires_at();
-            let now_utc = chrono::Utc::now();
-            let remaining = (token_expiry - now_utc)
-                .to_std()
+            let expiry_secs = token.expires_at().as_second();
+            let now_secs = jiff::Timestamp::now().as_second();
+            let remaining = u64::try_from(expiry_secs - now_secs)
+                .ok()
+                .filter(|s| *s > 0)
+                .map(Duration::from_secs)
                 .unwrap_or(DEFAULT_TOKEN_TTL);
             Instant::now() + remaining - TOKEN_EXPIRY_BUFFER
         };

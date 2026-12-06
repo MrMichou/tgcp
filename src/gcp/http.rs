@@ -74,6 +74,11 @@ fn sanitize_for_log(body: &str) -> String {
 
 /// Install ring as the process-wide rustls crypto provider.
 /// reqwest is built without a provider; this is a no-op if one is already installed.
+///
+/// rustls 0.23.48 deprecated the ring provider because it lacks post-quantum key
+/// exchange. We keep ring on purpose: aws-lc-rs needs cmake/C toolchains that break
+/// our cross-compiled release targets. Revisit when switching providers.
+#[allow(deprecated)]
 pub fn install_crypto_provider() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
