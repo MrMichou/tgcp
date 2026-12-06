@@ -6,18 +6,11 @@
 
 use std::process::Command;
 
-/// Helper: path to the built binary
-fn tgcp_bin() -> String {
-    // cargo test builds to target/debug by default
-    let mut path = std::env::current_exe()
-        .expect("should get test exe path")
-        .parent()
-        .expect("should have parent")
-        .parent()
-        .expect("should have grandparent")
-        .to_path_buf();
-    path.push("tgcp");
-    path.to_string_lossy().to_string()
+/// Helper: path to the built binary.
+/// Cargo sets CARGO_BIN_EXE_<name> for integration tests, which stays correct
+/// regardless of the target/build-dir layout.
+fn tgcp_bin() -> &'static str {
+    env!("CARGO_BIN_EXE_tgcp")
 }
 
 // =========================================================================

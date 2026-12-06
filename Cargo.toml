@@ -46,7 +46,7 @@ tracing-appender = "0.2"
 anyhow = "1.0.104"
 dirs = "6.0"
 uuid = { version = "1.28", features = ["v4"] }
-chrono = "0.4.45"
+jiff = "0.2"
 
 [profile.release]
 lto = "thin"
